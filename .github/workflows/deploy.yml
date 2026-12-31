@@ -1,4 +1,4 @@
-name: Deploy JARVIS to GitHub Pages
+name: Deploy CALYX to GitHub Pages
 
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build
-        run: npm run build
+        run: GITHUB_PAGES=1 npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
