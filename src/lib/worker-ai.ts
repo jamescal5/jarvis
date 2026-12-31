@@ -6,8 +6,7 @@ let active: AbortController | null = null
 function plainText(content: Msg['content']): string {
   if (typeof content === 'string') return content
   return content
-    .filter((part) => part.type === 'text')
-    .map((part) => part.text)
+    .map((part) => part.type === 'text' ? part.text : '')
     .join('\n')
 }
 
