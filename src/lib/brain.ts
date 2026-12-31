@@ -1,6 +1,7 @@
 import { BACKEND } from '../config'
 import * as direct from './anthropic'
 import * as bridge from './bridge'
+import * as cloudflare from './worker-ai'
 import type { AskHandlers, Msg } from './anthropic'
 import type { Blade, Panel } from '../store'
 
@@ -15,9 +16,9 @@ export type { ConnectionState } from './bridge'
  *            existing Claude Code login, so no API key, and every MCP server
  *            you have configured is available, including local stdio ones.
  *
- *   direct — the browser calls the Claude API itself. No process to run and it
- *            deploys as a static site, but it needs an API key in the bundle
- *            and can only use remote HTTP MCP servers.
+ *   direct — the browser calls the Claude API itself and needs an API key.
+ *   cloudflare — the CALYX Worker calls Cloudflare Workers AI; no provider key
+ *                is exposed to the browser or required from the user.
  */
 
 export const usingBridge = BACKEND === 'bridge'
@@ -29,9 +30,11 @@ export async function ask(
   history: Msg[],
   handlers: AskHandlers,
 ): Promise<{ text: string; tools: string[] }> {
-  return usingBridge
-    ? bridge.ask(prompt, handlers)
-    : direct.ask([...history, { role: 'user', content: prompt }], handlers)
+  if (usingBridge) return bridge.ask(prompt, handlers)
+  const messages = [...history, { role: 'user' as const, content: prompt }]
+  return BACKEND === 'cloudflare'
+    ? cloudflare.ask(messages, handlers)
+    : direct.ask(messages, handlers)
 }
 
 export async function warm(): Promise<void> {
@@ -92,6 +95,7 @@ export function watchCapture(
  */
 export function cancel(): void {
   if (usingBridge) bridge.cancel()
+  else if (BACKEND === 'cloudflare') cloudflare.cancel()
   else direct.cancel()
 }
 
