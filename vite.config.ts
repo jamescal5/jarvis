@@ -4,8 +4,8 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Keep the GitHub Pages project path, but serve from the root on Cloudflare Pages.
-  base: process.env.CF_PAGES ? '/' : '/jarvis/',
+  // GitHub Pages serves this project from /jarvis/; Cloudflare serves from the domain root.
+  base: process.env.GITHUB_PAGES ? '/jarvis/' : '/',
   server: {
     // Honour PORT so a second instance can run alongside the first. The bridge
     // only accepts sockets from localhost:5173-5199, so stay inside that range
