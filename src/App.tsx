@@ -492,7 +492,18 @@ export default function App() {
     // interface takes over. Kept a touch under the boot cue so the music is
     // still rising as the reactor lands.
     await new Promise((r) => setTimeout(r, 9200)) // boot sequence
-    await warming
+    // A public static deployment cannot reach the user's localhost bridge.
+    // Never hold the entire boot sequence hostage while that socket retries.
+    // Let the interface finish starting and report the missing brain clearly.
+    const bridgeReady = await Promise.race([
+      warming.then(() => true),
+      new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 4000)),
+    ])
+    if (!bridgeReady && usingBridge) {
+      store.getState().setError(
+        'CALYX is online, but its AI bridge is not connected. A public deployment needs a hosted backend; localhost only works on the computer running the bridge.',
+      )
+    }
     store.getState().setConnected(connectedLabels())
 
     // The analyser is what makes the reactor pulse with your voice. It needs a
