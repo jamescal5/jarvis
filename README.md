@@ -1,7 +1,7 @@
-# J.A.R.V.I.S.
+# CALYX
 
 A browser voice assistant with an Iron Man holographic interface. Say
-**"Hey Jarvis"**, he wakes, listens, and does real things through your tools —
+**"Hey Calyx"**, he wakes, listens, and does real things through your tools —
 searches the web, generates images, drives your phone, reads your mail. The face
 is a web page (React + Vite + Three.js + custom GLSL). The brain is Claude Code,
 run headless as a library.
@@ -10,7 +10,7 @@ run headless as a library.
 account, no cloud bill — the brain runs on your existing Claude Code login, and
 the heavy work (the model itself) runs on Anthropic's servers, so even a low-end
 laptop only has to draw the interface. **ElevenLabs is an optional add-on** that
-gives JARVIS a much better voice and sharper hearing; without it he speaks and
+gives CALYX a much better voice and sharper hearing; without it he speaks and
 listens through the browser's own speech, and everything still works.
 
 ---
@@ -30,7 +30,7 @@ can have — Node.js and Chrome. That's the whole list.
 - **Google Chrome or Microsoft Edge**, in a **real browser window** — not an
   embedded preview pane. Preview panes (including the one inside editors and
   Claude Code) block microphone access, so the page loads and looks right but
-  never hears you. JARVIS also needs WebGL, which these browsers provide.
+  never hears you. CALYX also needs WebGL, which these browsers provide.
 - **Optional: an ElevenLabs API key** — a good add-on, not a requirement. It
   gives a better voice and sharper transcription; the free tier is plenty for a
   demo. Without it, everything runs on the browser's own speech.
@@ -49,7 +49,7 @@ npm install
 npm start          # runs the brain and the face together
 ```
 
-Then open the URL it prints (http://localhost:5173) in **Chrome**, click **INITIALISE**, and say **“Hey Jarvis”**.
+Then open the URL it prints (http://localhost:5173) in **Chrome**, click **INITIALISE**, and say **“Hey Calyx”**.
 
 Prefer two terminals? Run them separately instead:
 
@@ -75,21 +75,21 @@ Then open the app in a **real Chrome or Edge window**:
 open http://localhost:5173
 ```
 
-Click **INITIALISE**, allow the microphone when asked, and say **"Hey Jarvis"**.
+Click **INITIALISE**, allow the microphone when asked, and say **"Hey Calyx"**.
 
 > It has to be a real browser window. Embedded preview panes block the
-> microphone, so JARVIS will look perfectly alive and simply never respond.
+> microphone, so CALYX will look perfectly alive and simply never respond.
 
 ---
 
 ## How it works
 
-JARVIS is two processes. The browser is the face and the voice; the bridge is
+CALYX is two processes. The browser is the face and the voice; the bridge is
 the brain and the hands.
 
 ```
   ┌─ browser (the face) ───────────────┐        ┌─ bridge (the brain) ─────────────┐
-  │  "Hey Jarvis" wake word            │        │  Node · bridge/server.mjs        │
+  │  "Hey Calyx" wake word            │        │  Node · bridge/server.mjs        │
   │  local VAD  →  speech to text      │   ws   │  Claude Agent SDK                │
   │  reactor UI (Three.js + GLSL)      │◄─────► │   = Claude Code, headless        │
   │  text to speech                    │  8787  │  spawns your MCP servers         │
@@ -118,7 +118,7 @@ The loop is designed so that nothing silently dies and barge-in feels natural.
 
 - **Detection is local.** An energy-based voice-activity detector
   (`src/lib/vad.ts`) decides when you are speaking. It is instant, cannot quietly
-  fail, and is what makes **barge-in** work — speak while JARVIS is talking and he
+  fail, and is what makes **barge-in** work — speak while CALYX is talking and he
   stops.
 - **Transcription has two tiers, chosen automatically at boot.** The browser asks
   the bridge `/health` and picks the best available:
@@ -137,9 +137,9 @@ ElevenLabs key) once at boot and picks the engines.
 
 ---
 
-## What JARVIS can do
+## What CALYX can do
 
-Beyond answering, JARVIS reaches every MCP server in your Claude Code
+Beyond answering, CALYX reaches every MCP server in your Claude Code
 configuration, and can drive his own interface.
 
 ### Your tools
@@ -166,9 +166,9 @@ A few things you can say:
 > but the CLI fetches them on its own and they join the session from the second
 > turn. The bridge keeps them out by default; set `JARVIS_ACCOUNT_CONNECTORS=1`
 > to let them in, and `JARVIS_MCP_SERVERS` to choose which `~/.claude.json`
-> servers JARVIS gets.
+> servers CALYX gets.
 
-### JARVIS controls the interface
+### CALYX controls the interface
 
 He drives the UI through MCP tools the bridge exposes:
 
@@ -185,7 +185,7 @@ command.
 
 ### The heads-up display
 
-JARVIS authors panels with a `display` tool against a fixed `.hud-*` design
+CALYX authors panels with a `display` tool against a fixed `.hud-*` design
 system. The browser sanitises the markup (DOMPurify, a class allowlist and a
 strict CSP) before rendering. Rich media works — images, `<video>`, and
 YouTube/Vimeo embeds. Remote images and video are fetched **server-side** through
@@ -199,7 +199,7 @@ chose.
 
 | Key / phrase | Does |
 |---|---|
-| **"Hey Jarvis"** | Wake him |
+| **"Hey Calyx"** | Wake him |
 | **Space** | Talk without the wake word |
 | Just speak | Interrupt him mid-sentence (barge-in) |
 | **V** | Cycle the browser voice |
@@ -300,7 +300,7 @@ PowerShell too. With `npm start`, use `npm start -- --writes`. Writes add `Bash`
 `Write`, `Edit` and `NotebookEdit` to the agent's tools. The file tools stay
 inside the same folders; the shell can reach anything your user account can.
 
-> Read `decideTool()` before you do. *"Hey Jarvis, clean up my downloads folder"*
+> Read `decideTool()` before you do. *"Hey Calyx, clean up my downloads folder"*
 > means something rather different with writes enabled.
 
 ---
