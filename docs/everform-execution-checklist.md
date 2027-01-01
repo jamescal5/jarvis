@@ -20,7 +20,7 @@ Last updated: 2027-01-01
 - [x] Extensionless route mappings exist for collection, three product pages, cart, contact, FAQ, shipping, returns, privacy, and terms.
 - [x] Home, collection, product, cart, FAQ, policy, and contact page source reviewed.
 - [x] Business desk page warns that it is public and that AI/Gmail/Sheets sync/calling are not connected.
-- [x] Added a compact-phone navigation CSS adjustment in commit `5047aa91ad54ab559453422d81eafce1b4fd8a3d`; this change is committed but has not yet been deployed or browser-tested.
+- [x] Added compact-phone navigation CSS in commit `5047aa91ad54ab559453422d81eafce1b4fd8a3d`; a later successful deployment run (#5) passed the live CSS smoke check for the marker. Manual visual browser QA remains outstanding.
 - [x] Post-deploy GitHub Actions smoke test passed for 14 live routes/assets: home, collection, three product pages, cart, contact, FAQ, shipping, returns, privacy, terms, CSS, and cart JavaScript. All returned HTTP 200 with non-empty content; home title and mobile CSS marker were checked.
 - [ ] Manual visual QA in a real desktop/mobile browser remains to be completed. Automated HTTP checks do not validate layout, tap targets, browser storage behavior, or checkout (which remains disabled).
 
@@ -29,12 +29,12 @@ Last updated: 2027-01-01
 - [ ] Obtain written product specifications, exact landed cost, shipping cost, dispatch time, delivery estimate, tracking, packaging, and return/damage terms.
 - [ ] Confirm product photo commercial-use permission.
 - [x] Preliminary unit-economics sensitivity model documented in `docs/everform-unit-economics.md`; exact landed cost, actual processor fees, refunds/defects and cash-flow timing remain unknown.
-- [ ] Set up a legitimate customer contact channel and final privacy, shipping, returns, and sales terms.
+- [ ] Set up a legitimate customer contact channel and final privacy, shipping, returns, and sales terms. Five reply-template drafts were created in the connected Gmail mailbox, but Gmail's draft URLs point to a different account identity than the intended support address; profile/send-as verification failed, so do not publish the intended address yet. No filters, forwarding, website email delivery, or auto-replies are configured.
 - [ ] Have a parent/guardian review any supplier agreements, purchases, and business/payment account requirements.
 - [ ] Complete end-to-end checkout testing only after the above gates are met.
 
 ## Current operating status
-The storefront is a public preview only. Cart contents stay in the visitor's browser. There is no checkout, payment processor, order intake, supplier connection, customer account, Gmail integration, Sheets sync, or AI phone assistant. Do not accept orders or advertise products as available until launch gates are satisfied.
+The storefront is a public preview only. Cart contents stay in the visitor's browser. There is no checkout, payment processor, order intake, supplier connection, customer account, website-to-Gmail integration, Sheets sync, or AI phone assistant. Five Gmail reply-template drafts exist, but the active mailbox identity is not verified against the intended support address and no customer mail workflow is configured. Do not accept orders or advertise products as available until launch gates are satisfied.
 
 ## Current product candidate
 Adjustable bamboo drawer dividers. Supplier listings remain research leads only; no supplier has been contacted or approved.
