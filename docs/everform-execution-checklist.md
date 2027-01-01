@@ -3,36 +3,36 @@
 Last updated: 2027-01-01
 
 ## Verified completed
-- [x] Brand selected: EVERFORM.
-- [x] Niche selected: everyday home organization.
-- [x] Starter storefront ZIP reviewed; 14 HTML pages and supporting CSS/JS are present.
-- [x] Cart rendering fix applied in the reviewed ZIP.
-- [x] Deployment ZIP prepared with extensionless route redirects.
-- [x] Deployment ZIP integrity checked: 18 files, 14 HTML pages, no unresolved local links in static scan.
-- [x] Confirmed Cloudflare Workers Static Assets supports `_redirects` files in the configured assets directory.
-- [x] Added supplier verification questions and a second supplier research lead to project documentation.
-- [x] Added a separate Cloudflare deployment runbook with explicit separation from CALYX/JARVIS.
-- [x] Operations workbook created with Product Research, Order Log, Expenses, and Launch Gates tabs.
-- [x] Separate Cloudflare config exists at `wrangler.everform.jsonc`.
-- [x] Separate branch `everform-starter` exists; CALYX/JARVIS main branch and Worker have not been changed.
+- [x] Brand selected: EVERFORM; everyday home-organization niche.
+- [x] Separate GitHub branch: `everform-starter`.
+- [x] Separate Cloudflare Worker configured as `everform`; CALYX/JARVIS root config and Worker kept separate.
+- [x] Storefront committed under `everform/`: 14 HTML pages plus CSS, cart JavaScript, robots.txt, and redirects (18 deployed assets total).
+- [x] GitHub Actions deployment completed successfully.
+- [x] Wrangler deployment log confirms all 18 static assets uploaded and Worker `everform` deployed.
+- [x] Deployment URL recorded: https://everform.jamescalwork.workers.dev
+- [x] Cart code reviewed: browser-local storage only; quantity controls and remove actions are implemented; checkout remains disabled.
+- [x] Product pages disclose that illustrations are not product photos and that price/specifications/shipping are unconfirmed.
+- [x] Shipping, returns, and terms pages clearly identify themselves as drafts; no orders are being accepted.
+- [x] Supplier inquiry template and product-research notes are documented.
+- [x] Operations workbook created separately with Product Research, Order Log, Expenses, and Launch Gates tabs.
 
-## In progress / not verified
-- [ ] Commit the reviewed multi-page storefront files into `everform-starter`.
-- [ ] Validate all pages and extensionless routes in the deployed Worker.
-- [ ] Deploy EVERFORM to a separate Cloudflare Worker and verify the live URL.
-- [ ] Verify supplier single-order dropshipping, US shipping cost, handling time, tracking, returns, damaged-item policy, and inventory.
-- [ ] Calculate unit economics including product, shipping, fees, refunds, and cash-flow timing.
-- [ ] Finalize product images, product copy, contact details, shipping/returns/FAQ/legal copy.
-- [ ] Confirm adult-supported business and payment account eligibility where required.
-- [ ] Complete end-to-end test before enabling checkout.
+## Static review completed
+- [x] Extensionless route mappings exist for collection, three product pages, cart, contact, FAQ, shipping, returns, privacy, and terms.
+- [x] Home, collection, product, cart, FAQ, policy, and contact page source reviewed.
+- [x] Business desk page warns that it is public and that AI/Gmail/Sheets sync/calling are not connected.
+- [ ] Live HTTP/browser verification of every deployed route and mobile layout remains to be completed from a network/browser that can reach the Worker. Deployment logs prove upload/deploy, not a full browser QA pass.
+
+## Launch gates — still blocked
+- [ ] Verify a supplier supports one-order-at-a-time US fulfillment without bulk inventory.
+- [ ] Obtain written product specifications, exact landed cost, shipping cost, dispatch time, delivery estimate, tracking, packaging, and return/damage terms.
+- [ ] Confirm product photo commercial-use permission.
+- [ ] Calculate contribution margin, payment fees, refund/defect allowance, and cash-flow timing.
+- [ ] Set up a legitimate customer contact channel and final privacy, shipping, returns, and sales terms.
+- [ ] Have a parent/guardian review any supplier agreements, purchases, and business/payment account requirements.
+- [ ] Complete end-to-end checkout testing only after the above gates are met.
+
+## Current operating status
+The storefront is a public preview only. Cart contents stay in the visitor's browser. There is no checkout, payment processor, order intake, supplier connection, customer account, Gmail integration, Sheets sync, or AI phone assistant. Do not accept orders or advertise products as available until launch gates are satisfied.
 
 ## Current product candidate
-Adjustable bamboo drawer dividers. Supplier listings are research leads only, not approved fulfillment partners. Do not publish a selling price until landed cost and fulfillment terms are verified.
-
-## Safety / launch gates
-- Checkout stays disabled until fulfillment and payment arrangements are verified.
-- Do not place supplier orders, enter contracts, or open restricted business/payment accounts without required parent/guardian involvement.
-- Do not put private keys, passwords, API tokens, or customer personal data in this repository.
-
-## Exact continuation point
-The current branch head after this execution is `837698d42ecc04c4485d5af9742673d432c60b12`. The four project documents were fetched back from GitHub to verify they exist. The next code task is to add the reviewed ZIP's actual site files under `everform/` (not just the original one-page preview), then test before deployment. The ZIP is locally verified, but transferring its individual files into the GitHub folder is not supported by the currently connected file-write path in this session. Cloudflare deployment is not available through the connected tools in this session.
+Adjustable bamboo drawer dividers. Supplier listings remain research leads only; no supplier has been contacted or approved.
