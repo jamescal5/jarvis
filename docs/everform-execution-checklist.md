@@ -21,8 +21,11 @@ Last updated: 2027-01-01
 - [x] Home, collection, product, cart, FAQ, policy, and contact page source reviewed.
 - [x] Business desk page warns that it is public and that AI/Gmail/Sheets sync/calling are not connected.
 - [x] Added compact-phone navigation CSS in commit `5047aa91ad54ab559453422d81eafce1b4fd8a3d`; a later successful deployment run (#5) passed the live CSS smoke check for the marker. Manual visual browser QA remains outstanding.
-- [x] Post-deploy GitHub Actions smoke test passed for 14 live routes/assets: home, collection, three product pages, cart, contact, FAQ, shipping, returns, privacy, terms, CSS, and cart JavaScript. All returned HTTP 200 with non-empty content; home title and mobile CSS marker were checked.
+- [x] Post-deploy GitHub Actions smoke test passed for 16 live routes/assets, including the assistant knowledge JSON and deterministic assistant core; all returned HTTP 200 with non-empty content and key content markers were checked. Run #7 also passed after repairing the workflow file.
 - [ ] Manual visual QA in a real desktop/mobile browser remains to be completed. Automated HTTP checks do not validate layout, tap targets, browser storage behavior, or checkout (which remains disabled).
+- [x] Repaired the deployment workflow smoke-test indentation and assistant JSON assertion; successful run #7 verified deployment and all 16 route/asset checks.
+- [x] Added Node built-in tests for assistant response categories, fallback behavior, input limits, and safe integration-status flags. Workflow run #8 is queued; test execution is not yet verified.
+- [ ] Contact page now warns that the inbox is not configured and advises visitors not to send personal/payment information. This change is committed but awaits a successful deployment run.
 
 ## Launch gates — still blocked
 - [ ] Verify a supplier supports one-order-at-a-time US fulfillment without bulk inventory. Doba / SUNSHINE STORE LLC is a promising marketplace lead with public claims of US shipping, no MOQ and direct fulfilment, but exact cost is hidden and the claims/sample/returns have not been independently verified.
