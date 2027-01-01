@@ -34,7 +34,18 @@ export async function ask(
       signal: controller.signal,
     })
 
-    const payload = await response.json() as { text?: string; error?: string }
+    const raw = await response.text()
+    let payload: { text?: string; error?: string }
+    try {
+      payload = JSON.parse(raw) as { text?: string; error?: string }
+    } catch {
+      throw new Error(
+        response.status === 404
+          ? 'CALYX AI is not deployed on this website yet. The site must be served by the Cloudflare Worker, not GitHub Pages.'
+          : 'CALYX received a non-JSON response from its AI server. Check that the Cloudflare Worker is deployed and the /api/chat route is active.',
+      )
+    }
+
     if (!response.ok) {
       throw new Error(payload.error || `CALYX AI request failed (${response.status}).`)
     }
