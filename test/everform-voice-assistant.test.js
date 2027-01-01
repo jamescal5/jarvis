@@ -39,3 +39,19 @@ test("status never claims live integrations or order intake", () => {
     storeAcceptingOrders: false
   });
 });
+
+test("normalizes case and punctuation before matching", () => {
+  assert.match(getApprovedReply("ORDER STATUS?!"), /not accepting orders/i);
+  assert.match(getApprovedReply("BAMBOO dimensions??"), /still being verified/i);
+});
+
+test("does not expose enabled integrations in its status object", () => {
+  const status = getAssistantStatus();
+  for (const key of ["phoneConnected", "aiConnected", "gmailConnected", "outboundCallingEnabled", "storeAcceptingOrders"]) {
+    assert.equal(status[key], false, key + " must remain disabled in preview mode");
+  }
+});
+
+test("status object is immutable", () => {
+  assert.equal(Object.isFrozen(getAssistantStatus()), true);
+});
