@@ -24,9 +24,9 @@ export function GmailPanel() {
   }
   useEffect(() => { void refreshStatus(); if (new URLSearchParams(location.search).get('gmail') === 'connected') { setOpen(true); history.replaceState({}, '', location.pathname) } }, [])
 
-  const load = async () => {
+  const load = async (search = query) => {
     setBusy(true); setError(''); setSelected(null); setSummary('')
-    try { const r = await fetch('/api/gmail/messages?q=' + encodeURIComponent(query)); const d = await r.json(); if (!r.ok) throw new Error(d.error); setMessages(d.messages ?? []) }
+    try { const r = await fetch('/api/gmail/messages?q=' + encodeURIComponent(search)); const d = await r.json(); if (!r.ok) throw new Error(d.error); setMessages(d.messages ?? []) }
     catch (e) { setError(e instanceof Error ? e.message : 'Could not load mail.') }
     finally { setBusy(false) }
   }
@@ -75,8 +75,8 @@ export function GmailPanel() {
           <button style={button} disabled={busy} onClick={() => void load()}>LOAD</button>
         </div>
         <div style={{ display: 'flex', gap: 5, marginBottom: 8 }}>
-          <button style={button} onClick={() => { setQuery('in:inbox is:unread'); void load() }}>UNREAD</button>
-          <button style={button} onClick={() => { setQuery('in:sent'); void load() }}>SENT</button>
+          <button style={button} onClick={() => { setQuery('in:inbox is:unread'); void load('in:inbox is:unread') }}>UNREAD</button>
+          <button style={button} onClick={() => { setQuery('in:sent'); void load('in:sent') }}>SENT</button>
           <button style={button} onClick={() => { setShowDraft(true); setSelected(null) }}>NEW DRAFT</button>
         </div>
         {showDraft ? <div>
