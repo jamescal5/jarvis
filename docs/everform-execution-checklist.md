@@ -20,6 +20,7 @@ Last updated: 2027-01-01
 - [x] Extensionless route mappings exist for collection, three product pages, cart, contact, FAQ, shipping, returns, privacy, and terms.
 - [x] Home, collection, product, cart, FAQ, policy, and contact page source reviewed.
 - [x] Business desk page warns that it is public and that AI/Gmail/Sheets sync/calling are not connected.
+- [x] Added a compact-phone navigation CSS adjustment in commit `5047aa91ad54ab559453422d81eafce1b4fd8a3d`; this change is committed but has not yet been deployed or browser-tested.
 - [ ] Live HTTP/browser verification of every deployed route and mobile layout remains to be completed from a network/browser that can reach the Worker. Deployment logs prove upload/deploy, not a full browser QA pass.
 
 ## Launch gates — still blocked
