@@ -11,6 +11,7 @@ Last updated: 2027-01-01
 - [x] Deployment ZIP integrity checked: 18 files, 14 HTML pages, no unresolved local links in static scan.
 - [x] Confirmed Cloudflare Workers Static Assets supports `_redirects` files in the configured assets directory.
 - [x] Added supplier verification questions and a second supplier research lead to project documentation.
+- [x] Added a separate Cloudflare deployment runbook with explicit separation from CALYX/JARVIS.
 - [x] Operations workbook created with Product Research, Order Log, Expenses, and Launch Gates tabs.
 - [x] Separate Cloudflare config exists at `wrangler.everform.jsonc`.
 - [x] Separate branch `everform-starter` exists; CALYX/JARVIS main branch and Worker have not been changed.
@@ -34,4 +35,4 @@ Adjustable bamboo drawer dividers. Supplier listings are research leads only, no
 - Do not put private keys, passwords, API tokens, or customer personal data in this repository.
 
 ## Exact continuation point
-The current branch head was verified as `58845cee8d546fbbb2460d7bfa058dcea1053c73`. The current tree is `c332af5a73c7dea5fa1afbd7e476dfa29aa15ea7`. The next code task is to add the reviewed ZIP's actual site files under `everform/` (not just the original one-page preview), then test before deployment. Cloudflare deployment is not available through the connected tools in this session.
+The current branch head after this execution is `837698d42ecc04c4485d5af9742673d432c60b12`. The four project documents were fetched back from GitHub to verify they exist. The next code task is to add the reviewed ZIP's actual site files under `everform/` (not just the original one-page preview), then test before deployment. The ZIP is locally verified, but transferring its individual files into the GitHub folder is not supported by the currently connected file-write path in this session. Cloudflare deployment is not available through the connected tools in this session.
