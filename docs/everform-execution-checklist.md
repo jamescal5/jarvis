@@ -21,13 +21,13 @@ Last updated: 2027-01-01
 - [x] Home, collection, product, cart, FAQ, policy, and contact page source reviewed.
 - [x] Business desk page warns that it is public and that AI/Gmail/Sheets sync/calling are not connected.
 - [x] Added a compact-phone navigation CSS adjustment in commit `5047aa91ad54ab559453422d81eafce1b4fd8a3d`; this change is committed but has not yet been deployed or browser-tested.
-- [ ] Live HTTP/browser verification of every deployed route and mobile layout remains to be completed from a network/browser that can reach the Worker. Deployment logs prove upload/deploy, not a full browser QA pass.
+- [ ] Live HTTP/browser verification of every deployed route and mobile layout remains to be completed. A post-deploy GitHub Actions smoke-test step has been added for 14 live routes/assets; its first execution is pending. Deployment logs alone are not a full browser QA pass.
 
 ## Launch gates — still blocked
-- [ ] Verify a supplier supports one-order-at-a-time US fulfillment without bulk inventory.
+- [ ] Verify a supplier supports one-order-at-a-time US fulfillment without bulk inventory. Doba / SUNSHINE STORE LLC is a promising marketplace lead with public claims of US shipping, no MOQ and direct fulfilment, but exact cost is hidden and the claims/sample/returns have not been independently verified.
 - [ ] Obtain written product specifications, exact landed cost, shipping cost, dispatch time, delivery estimate, tracking, packaging, and return/damage terms.
 - [ ] Confirm product photo commercial-use permission.
-- [ ] Calculate contribution margin, payment fees, refund/defect allowance, and cash-flow timing.
+- [x] Preliminary unit-economics sensitivity model documented in `docs/everform-unit-economics.md`; exact landed cost, actual processor fees, refunds/defects and cash-flow timing remain unknown.
 - [ ] Set up a legitimate customer contact channel and final privacy, shipping, returns, and sales terms.
 - [ ] Have a parent/guardian review any supplier agreements, purchases, and business/payment account requirements.
 - [ ] Complete end-to-end checkout testing only after the above gates are met.
