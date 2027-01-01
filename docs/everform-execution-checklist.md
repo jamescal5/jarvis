@@ -24,8 +24,8 @@ Last updated: 2027-01-01
 - [x] Post-deploy GitHub Actions smoke test passed for 16 live routes/assets, including the assistant knowledge JSON and deterministic assistant core; all returned HTTP 200 with non-empty content and key content markers were checked. Run #7 also passed after repairing the workflow file.
 - [ ] Manual visual QA in a real desktop/mobile browser remains to be completed. Automated HTTP checks do not validate layout, tap targets, browser storage behavior, or checkout (which remains disabled).
 - [x] Repaired the deployment workflow smoke-test indentation and assistant JSON assertion; successful run #7 verified deployment and all 16 route/asset checks.
-- [x] Added Node built-in tests for assistant response categories, fallback behavior, input limits, and safe integration-status flags. Workflow run #8 is queued; test execution is not yet verified.
-- [ ] Contact page now warns that the inbox is not configured and advises visitors not to send personal/payment information. This change is committed but awaits a successful deployment run.
+- [x] Added Node built-in tests for assistant response categories, fallback behavior, input limits, normalization, immutable status, and disabled integration flags. Workflow run #8 passed the assistant tests, deployment, and live smoke tests.
+- [x] Contact page warns that the inbox is not configured, advises visitors not to send personal/payment information, and confirms the preview store is not accepting orders.
 
 ## Launch gates — still blocked
 - [ ] Verify a supplier supports one-order-at-a-time US fulfillment without bulk inventory. Doba / SUNSHINE STORE LLC is a promising marketplace lead with public claims of US shipping, no MOQ and direct fulfilment, but exact cost is hidden and the claims/sample/returns have not been independently verified.
@@ -35,6 +35,10 @@ Last updated: 2027-01-01
 - [ ] Set up a legitimate customer contact channel and final privacy, shipping, returns, and sales terms. Five reply-template drafts were created in the connected Gmail mailbox, but Gmail's draft URLs point to a different account identity than the intended support address; profile/send-as verification failed, so do not publish the intended address yet. No filters, forwarding, website email delivery, or auto-replies are configured.
 - [ ] Have a parent/guardian review any supplier agreements, purchases, and business/payment account requirements.
 - [ ] Complete end-to-end checkout testing only after the above gates are met.
+
+## Latest verified deployment
+- [x] GitHub Actions run #8 (`53143048569`) completed successfully: assistant logic tests, Cloudflare deployment, and live route smoke tests all passed.
+- [x] Contact-page safety copy was present in the branch for the successful run.
 
 ## Current operating status
 The storefront is a public preview only. Cart contents stay in the visitor's browser. There is no checkout, payment processor, order intake, supplier connection, customer account, website-to-Gmail integration, Sheets sync, or AI phone assistant. Five Gmail reply-template drafts exist, but the active mailbox identity is not verified against the intended support address and no customer mail workflow is configured. Do not accept orders or advertise products as available until launch gates are satisfied.
