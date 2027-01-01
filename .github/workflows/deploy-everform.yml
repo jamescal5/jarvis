@@ -1,0 +1,30 @@
+name: Deploy EVERFORM
+
+on:
+  push:
+    branches:
+      - everform-starter
+    paths:
+      - "everform/**"
+      - "wrangler.everform.jsonc"
+      - ".github/workflows/deploy-everform.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out EVERFORM branch
+        uses: actions/checkout@v4
+        with:
+          ref: everform-starter
+
+      - name: Deploy EVERFORM to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.everform.jsonc
