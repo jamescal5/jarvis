@@ -3,6 +3,9 @@
   "name": "calyx",
   "main": "./worker.js",
   "compatibility_date": "2026-12-31",
+  "d1_databases": [
+    { "binding": "GMAIL_DB", "database_name": "calyx-gmail", "database_id": "REPLACE_WITH_D1_DATABASE_ID" }
+  ],
   "ai": {
     "binding": "AI"
   },
