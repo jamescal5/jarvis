@@ -131,5 +131,6 @@ export function watchConnection(
 
 /** Labels for the HUD's SYSTEMS rail. */
 export function connectedLabels(): string[] {
-  return usingBridge ? bridge.bridgeServers() : direct.connectedLabels()
+  if (usingBridge) return bridge.bridgeServers()
+  return BACKEND === 'cloudflare' ? cloudflare.connectedLabels() : direct.connectedLabels()
 }
