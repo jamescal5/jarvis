@@ -34,7 +34,13 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           const base = "https://everform.jamescalwork.workers.dev";
-          const paths = ["/", "/collection", "/drawer-dividers", "/cable-care", "/under-sink", "/cart", "/contact", "/faq", "/shipping", "/returns", "/privacy", "/terms", "/styles.css", "/cart.js", "/assistant-knowledge.json", "/voice-assistant-core.js"];
+          const paths = [
+            "/", "/collection", "/drawer-dividers", "/cable-care",
+            "/under-sink", "/cart", "/contact", "/faq", "/shipping",
+            "/returns", "/privacy", "/terms", "/styles.css", "/cart.js",
+            "/assistant-knowledge.json", "/voice-assistant-core.js"
+          ];
+
           let failed = false;
           for (const path of paths) {
             try {
@@ -44,14 +50,16 @@ jobs:
               console.log(`${ok ? "PASS" : "FAIL"} ${path} -> ${response.status} (${body.length} bytes)`);
               if (!ok) failed = true;
               if (path === "/" && !body.includes("Make space for better living.")) failed = true;
+              if (path === "/contact" && !body.includes("Contact")) failed = true;
               if (path === "/styles.css" && !body.includes("compact phone navigation")) failed = true;
-      if (path === "/assistant-knowledge.json" && !body.includes("\\"store_accepting_orders\\": false")) failed = true;
-      if (path === "/voice-assistant-core.js" && !body.includes("getApprovedReply")) failed = true;
+              if (path === "/assistant-knowledge.json" && !body.includes('"store_accepting_orders": false')) failed = true;
+              if (path === "/voice-assistant-core.js" && !body.includes("getApprovedReply")) failed = true;
             } catch (error) {
               console.log(`FAIL ${path}: ${error.message}`);
               failed = true;
             }
           }
+
           if (failed) process.exit(1);
           console.log("All EVERFORM smoke tests passed.");
           NODE
