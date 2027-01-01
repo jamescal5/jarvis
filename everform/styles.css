@@ -10,3 +10,7 @@
 @media(max-width:760px){.two{grid-template-columns:1fr;padding:36px 6vw}.navlinks{display:flex;gap:14px;font-size:13px}.nav .pill,.nav .navlinks a.x{display:none}}@media(max-width:760px){.visual span{transform:translateY(125px)}}
 
 .cart-controls{display:flex;align-items:center;gap:8px}.cart-controls button{border:1px solid var(--line);background:white;padding:6px 10px}.cart-line{align-items:center}
+
+
+/* compact phone navigation */
+@media(max-width:420px){.nav{padding:0 4vw}.logo{font-size:18px;letter-spacing:.12em}.navlinks{gap:9px;font-size:11px}.navlinks a{white-space:nowrap}}
