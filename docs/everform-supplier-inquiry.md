@@ -25,3 +25,25 @@ Please include a current product specification sheet and your written fulfillmen
 
 Thank you,
 EVERFORM
+
+
+## Questions for Doba / SUNSHINE STORE LLC listing
+
+Product listing: https://www.doba.com/product/FnCZQuJqAKba/dropshipping-6-pack-bamboo-drawer-dividers---17-to-215-expandable-adjustable-drawer-organizer-for-kitchen-utensils-large-kitchen-drawer-divider-clothes-dresser-bedroom-bathroom-desk-drawer-separator-set.html
+
+Before considering this item, an adult account holder should obtain written answers to:
+
+1. What is the exact wholesale purchase price per six-pack today?
+2. What is the exact shipping charge to several representative US ZIP codes, including 01810?
+3. Is the listed free-shipping option available for every US destination, or only selected destinations?
+4. Does SUNSHINE STORE LLC ship each order directly to the customer's address without a minimum quantity?
+5. Can it ship in plain/neutral packaging with no supplier invoice, pricing, or promotional inserts?
+6. What carrier and tracking events are supplied?
+7. Is the 3-business-day processing estimate currently being met?
+8. How are lost, damaged, defective, or incorrect orders handled, and who pays return shipping?
+9. Is there a US return address?
+10. Are product photos and descriptions licensed for commercial storefront use?
+11. Are there any per-order, payment, platform, or fulfillment fees beyond the Doba subscription and displayed item/shipping cost?
+12. Can a sample be purchased without enrolling in a recurring paid plan?
+
+Do not start a trial or subscription just to reveal pricing until a parent/guardian has reviewed the renewal terms and explicitly approved it. Doba's public fees policy says trial promotions can automatically convert to the selected paid plan if not cancelled before the trial ends.
