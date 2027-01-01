@@ -9,6 +9,8 @@ Last updated: 2027-01-01
 - [x] Cart rendering fix applied in the reviewed ZIP.
 - [x] Deployment ZIP prepared with extensionless route redirects.
 - [x] Deployment ZIP integrity checked: 18 files, 14 HTML pages, no unresolved local links in static scan.
+- [x] Confirmed Cloudflare Workers Static Assets supports `_redirects` files in the configured assets directory.
+- [x] Added supplier verification questions and a second supplier research lead to project documentation.
 - [x] Operations workbook created with Product Research, Order Log, Expenses, and Launch Gates tabs.
 - [x] Separate Cloudflare config exists at `wrangler.everform.jsonc`.
 - [x] Separate branch `everform-starter` exists; CALYX/JARVIS main branch and Worker have not been changed.
