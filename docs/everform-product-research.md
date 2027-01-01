@@ -51,3 +51,20 @@ For each SKU calculate:
 - Cash-flow gap = supplier payment timing versus customer payout timing.
 
 Do not assume sales revenue is available before the supplier must be paid. Use adult-supported review for supplier agreements, purchases, and business/payment accounts where required.
+
+
+## Fresh listing recheck — 2027-01-01
+
+The existing leads were rechecked against current Alibaba listing pages:
+
+- Changxing Grand Home Products Co., Ltd. listing for model GHP0712: https://www.alibaba.com/product-detail/Schubladen-Trenner-Natural-Drawer-Divider-Kitchen_1600565596412.html
+  - Current listing shows price tiers beginning at 100 pieces ($2.68 at the displayed tier).
+  - Listing's lead-time table shows 30 days for the 1–1,000 quantity band.
+  - The listing labels the selling unit as a single item, but this does **not** establish that the supplier will fulfill individual consumer orders one at a time. The displayed price tier begins at 100 pieces.
+  - Conclusion: not verified as a no-inventory dropshipping supplier.
+
+- Zhenghe Sincere Houseware Co., Ltd. listing: https://www.alibaba.com/product-detail/SINCERE-Expandable-Bamboo-Drawer-Dividers-Adjustable_1601575765363.html
+  - Current listing shows $1.63 at 100–499 pieces; sample price displayed as $9.98.
+  - Conclusion: the visible listing does not establish single-order fulfillment and its standard price tier begins at 100 pieces.
+
+These marketplace details are snapshots and can change. No supplier has been contacted, no shipping quote has been obtained, and no fulfillment arrangement is verified. Do not infer delivery time, US shipping cost, returns support, or dropshipping capability from the listing alone.
