@@ -78,11 +78,19 @@ async function gmailRoute(request, env, url) {
     const profile = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', { headers: { authorization: 'Bearer ' + tokens.access_token } }).then((r) => r.json())
     const encrypted = await encryptToken(tokens.refresh_token, env.GMAIL_TOKEN_KEY)
     await env.GMAIL_DB.prepare('INSERT OR REPLACE INTO gmail_tokens (id, email, refresh_token, updated_at) VALUES (1, ?, ?, ?)').bind(profile.email ?? 'Google account', encrypted, Date.now()).run()
-    return Response.redirect(new URL('/?gmail=connected', url.origin).toString(), 302)
+    const session = randomToken()
+    await env.GMAIL_DB.prepare('INSERT INTO gmail_sessions (token_hash, expires_at) VALUES (?, ?)').bind(await sha256(session), Date.now() + 30 * 24 * 60 * 60 * 1000).run()
+    return new Response(null, { status: 302, headers: { location: new URL('/?gmail=connected', url.origin).toString(), 'set-cookie': 'calyx_gmail_session=' + session + '; HttpOnly; Secure; SameSite=Lax; Path=/api/gmail; Max-Age=2592000' } })
   }
+  const cookie = request.headers.get('cookie') ?? ''
+  const session = cookie.match(/(?:^|;\\s*)calyx_gmail_session=([a-f0-9]{64})(?:;|$)/)?.[1]
+  const sessionRow = session ? await env.GMAIL_DB.prepare('SELECT token_hash FROM gmail_sessions WHERE token_hash = ? AND expires_at > ?').bind(await sha256(session), Date.now()).first() : null
+  if (!sessionRow) return json({ error: 'Gmail session expired. Reconnect your account.' }, 401)
+  if (request.method === 'POST' && request.headers.get('origin') !== url.origin) return json({ error: 'Cross-origin Gmail request blocked.' }, 403)
   if (path === '/api/gmail/disconnect' && request.method === 'POST') {
     await env.GMAIL_DB.prepare('DELETE FROM gmail_tokens WHERE id = 1').run()
-    return json({ ok: true })
+    await env.GMAIL_DB.prepare('DELETE FROM gmail_sessions').run()
+    return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'set-cookie': 'calyx_gmail_session=; HttpOnly; Secure; SameSite=Lax; Path=/api/gmail; Max-Age=0', 'cache-control': 'no-store' } })
   }
   const accessToken = await gmailAccessToken(env)
   if (!accessToken) return json({ error: 'Connect Gmail first.' }, 401)
@@ -146,6 +154,7 @@ function extractText(part) {
 function base64url(value) { const bytes = new TextEncoder().encode(value); let binary = ''; bytes.forEach((b) => binary += String.fromCharCode(b)); return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') }
 function decodeBase64url(value) { const normal = value.replace(/-/g, '+').replace(/_/g, '/'); const binary = atob(normal); return new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0))) }
 function randomToken() { const bytes = crypto.getRandomValues(new Uint8Array(32)); return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('') }
+async function sha256(value) { const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)); return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('') }
 async function tokenKey(encoded) { const raw = Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)); if (raw.length !== 32) throw new Error('GMAIL_TOKEN_KEY must be base64-encoded 32-byte key'); return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']) }
 async function encryptToken(value, encoded) { const key = await tokenKey(encoded); const iv = crypto.getRandomValues(new Uint8Array(12)); const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(value)); const out = new Uint8Array(iv.length + encrypted.byteLength); out.set(iv); out.set(new Uint8Array(encrypted), iv.length); return btoa(String.fromCharCode(...out)) }
 async function decryptToken(value, encoded) { const key = await tokenKey(encoded); const bytes = Uint8Array.from(atob(value), (c) => c.charCodeAt(0)); const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, key, bytes.slice(12)); return new TextDecoder().decode(plain) }
