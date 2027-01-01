@@ -21,7 +21,8 @@ Last updated: 2027-01-01
 - [x] Home, collection, product, cart, FAQ, policy, and contact page source reviewed.
 - [x] Business desk page warns that it is public and that AI/Gmail/Sheets sync/calling are not connected.
 - [x] Added a compact-phone navigation CSS adjustment in commit `5047aa91ad54ab559453422d81eafce1b4fd8a3d`; this change is committed but has not yet been deployed or browser-tested.
-- [ ] Live HTTP/browser verification of every deployed route and mobile layout remains to be completed. A post-deploy GitHub Actions smoke-test step has been added for 14 live routes/assets; its first execution is pending. Deployment logs alone are not a full browser QA pass.
+- [x] Post-deploy GitHub Actions smoke test passed for 14 live routes/assets: home, collection, three product pages, cart, contact, FAQ, shipping, returns, privacy, terms, CSS, and cart JavaScript. All returned HTTP 200 with non-empty content; home title and mobile CSS marker were checked.
+- [ ] Manual visual QA in a real desktop/mobile browser remains to be completed. Automated HTTP checks do not validate layout, tap targets, browser storage behavior, or checkout (which remains disabled).
 
 ## Launch gates — still blocked
 - [ ] Verify a supplier supports one-order-at-a-time US fulfillment without bulk inventory. Doba / SUNSHINE STORE LLC is a promising marketplace lead with public claims of US shipping, no MOQ and direct fulfilment, but exact cost is hidden and the claims/sample/returns have not been independently verified.
