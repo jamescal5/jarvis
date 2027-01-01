@@ -68,3 +68,48 @@ The existing leads were rechecked against current Alibaba listing pages:
   - Conclusion: the visible listing does not establish single-order fulfillment and its standard price tier begins at 100 pieces.
 
 These marketplace details are snapshots and can change. No supplier has been contacted, no shipping quote has been obtained, and no fulfillment arrangement is verified. Do not infer delivery time, US shipping cost, returns support, or dropshipping capability from the listing alone.
+
+
+## Additional single-order fulfillment lead — Doba / SUNSHINE STORE LLC (checked 2027-01-01)
+
+Product listing: https://www.doba.com/product/FnCZQuJqAKba/dropshipping-6-pack-bamboo-drawer-dividers---17-to-215-expandable-adjustable-drawer-organizer-for-kitchen-utensils-large-kitchen-drawer-divider-clothes-dresser-bedroom-bathroom-desk-drawer-separator-set.html
+
+The public listing currently states:
+- Six-pack bamboo drawer dividers, adjustable 17–21.5 inches.
+- Supplier: SUNSHINE STORE LLC.
+- Ships from a US warehouse; US destinations are listed.
+- Listing states no minimum order and direct-to-customer fulfillment through Doba.
+- Estimated processing: 3 business days; estimated delivery: 3–7 days.
+- Public supplier metrics displayed by Doba: 98.44% fulfillment and 0.78% refund rate.
+- Inventory count is dynamic and should be rechecked before any listing or order.
+- Exact product cost and shipping methods/prices are hidden until Doba account/trial access.
+
+Important limitations:
+- This is a promising lead, NOT an independently verified supplier relationship. The metrics and delivery estimates are marketplace-reported, not independently audited by EVERFORM.
+- We have not obtained a sample, confirmed neutral packaging, inspected product quality, verified return/damage terms, or obtained written permission for product imagery.
+- Doba subscription is not free. Its public pricing page shows Limited at $28.67/month billed quarterly (about $86.01 per quarter) and higher tiers; product cost, shipping and payment fees are additional. Trial promotions may auto-renew; the Doba fees policy says trial converts to the selected paid subscription unless cancelled.
+- No Doba account or trial was opened. No payment or subscription was made.
+
+Sources:
+- Doba product listing above.
+- Doba pricing: https://www.doba.com/pricing
+- Doba fees and cancellations: https://www.doba.com/site/fees
+
+## Initial unit-economics screen — illustrative only
+
+No reliable profit figure can be calculated until Doba reveals the actual product purchase price and shipping charge. Do not use Doba's "up to $31.57 per sale / 32% margin" promotional statement as a guaranteed product margin.
+
+Illustrative model for a hypothetical $29.99 selling price:
+- Assumed card processing: 3% + $0.30 per order (placeholder only; actual provider fees must be confirmed).
+- Assumed target contribution after product, shipping, payment processing, and subscription allocation: $8.00 per order.
+- Doba Limited plan allocation: $28.67 per month divided by monthly order volume.
+- At 5 orders/month: maximum combined product + shipping cost to retain $8 contribution is about $15.09.
+- At 10 orders/month: maximum combined product + shipping cost is about $17.96.
+- At 20 orders/month: maximum combined product + shipping cost is about $19.39.
+
+Formula: maximum product + shipping = selling price - assumed payment fee - (Doba monthly subscription / orders per month) - target contribution.
+
+These are thresholds, not forecasts or expected profits. Taxes, refunds, chargebacks, returns, discounts, customer support, and other expenses are excluded. Price must also be tested against comparable retail products; the $29.99 scenario is not yet validated by customer demand.
+
+## Recommendation
+Keep EVERFORM in preview mode. Doba is the strongest lead found so far for a one-at-a-time US fulfillment model, but the hidden landed cost and paid subscription make it unsuitable to approve until an adult reviews the service terms and the exact cost is visible. Do not publish this product for sale or accept payment yet.
