@@ -103,9 +103,9 @@ Illustrative model for a hypothetical $29.99 selling price:
 - Assumed card processing: 3% + $0.30 per order (placeholder only; actual provider fees must be confirmed).
 - Assumed target contribution after product, shipping, payment processing, and subscription allocation: $8.00 per order.
 - Doba Limited plan allocation: $28.67 per month divided by monthly order volume.
-- At 5 orders/month: maximum combined product + shipping cost to retain $8 contribution is about $15.09.
-- At 10 orders/month: maximum combined product + shipping cost is about $17.96.
-- At 20 orders/month: maximum combined product + shipping cost is about $19.39.
+- At 5 orders/month: maximum combined product + shipping cost to retain $8 contribution is about $15.06.
+- At 10 orders/month: maximum combined product + shipping cost is about $17.92.
+- At 20 orders/month: maximum combined product + shipping cost is about $19.36.
 
 Formula: maximum product + shipping = selling price - assumed payment fee - (Doba monthly subscription / orders per month) - target contribution.
 
